@@ -579,6 +579,8 @@ int main() {
             result.status = "FAIL";
             result.detail = current.error;
             if (!fetchDiag.empty()) result.detail += "\n" + fetchDiag;
+            // 실패 시 바로 눌러서 페이지 상태(일시 중단 안내 등)를 확인할 수 있도록 링크 첨부
+            result.detail += "\n확인하기: " + store.url;
             results.push_back(result);
             continue;
         }
